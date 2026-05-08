@@ -65,7 +65,7 @@ FileTape FileTape::create_from_file(const std::string &file_path) {
     return result;
 }
 
-std::uint32_t FileTape::read() const {
+std::uint32_t FileTape::read() {
     auto original_pos = file.tellg();
     std::array<unsigned char, sizeof(std::uint32_t)> buf;
     file.read(reinterpret_cast<char*>(buf.data()), buf.size());

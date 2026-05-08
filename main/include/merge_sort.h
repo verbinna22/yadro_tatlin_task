@@ -5,8 +5,8 @@
 
 #include "tape.h"
 
-constexpr int TMP_TAPE_NUMBER = 65;
+constexpr int TMP_TAPE_NUMBER = 66;
 
-void merge_sort(const Tape &in, Tape &out, std::span<Tape, TMP_TAPE_NUMBER> tmp_tapes);
+void merge_sort(Tape &in, Tape &out, std::span<Tape, TMP_TAPE_NUMBER> tmp_tapes);
 
 #endif // MERGE_SORT_H

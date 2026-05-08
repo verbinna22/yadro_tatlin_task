@@ -15,7 +15,7 @@ public:
     Tape &operator=(const Tape &) = default;
     virtual ~Tape() = default;
 
-    virtual std::uint32_t read() const = 0;
+    virtual std::uint32_t read() = 0;
     virtual void write(std::uint32_t value) = 0;
     virtual bool move_tape(Direction dir) = 0;
     virtual void reset() = 0;
