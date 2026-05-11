@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <fstream>
+#include <iostream>
 #include <limits>
 #include <stdexcept>
 #include <string_view>
@@ -25,6 +26,8 @@ static inline void read_config(std::ifstream &config, std::chrono::milliseconds 
     std::uint64_t tmp_value;
     config >> token;
     if (token != token_name) {
+        std::string err = token + std::string(token_name);
+        std::cout << err << std::endl;
         throw std::invalid_argument("Invalid configuration file format");
     }
     config >> tmp_value;
@@ -43,7 +46,7 @@ FileTape FileTape::create_tape_with_length(const std::string &file_path, std::ui
     }
     FileTape result;
     result.file.exceptions(std::fstream::failbit | std::fstream::badbit);
-    result.file.open(file_path, std::fstream::in | std::fstream::out | std::fstream::binary);
+    result.file.open(file_path, std::fstream::in | std::fstream::out | std::fstream::binary | std::ios::trunc);
     result.length = length;
     result.write(0);
     return result;
@@ -96,18 +99,18 @@ bool FileTape::move_tape(Direction dir) {
     std::uint64_t pos_change;
     switch (dir) {
         case Direction::LEFT:
-            pos_change = 1;
-            break;
-        case Direction::RIGHT:
             pos_change = std::numeric_limits<std::uint64_t>::max();
             break;
+        case Direction::RIGHT:
+            pos_change = 1;
+            break;
     }
+    std::this_thread::sleep_for(move_delay);
     if (pos + pos_change == length || (pos_change != 1 && pos == 0)) {
         return false;
     }
-    std::this_thread::sleep_for(move_delay);
     file.seekp(static_cast<std::fstream::off_type>(sizeof(std::uint32_t) * pos_change), std::ios::cur);
-    file.seekg(static_cast<std::fstream::off_type>(sizeof(std::uint32_t) * pos_change), std::ios::cur);
+    file.seekg(file.tellp());
     pos += pos_change;
     return true;
 }
