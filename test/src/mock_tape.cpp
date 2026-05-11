@@ -23,7 +23,7 @@ bool MockTape::move_tape(Direction dir) {
             break;
         
         case Direction::RIGHT:
-            if (pos == data.size()) {
+            if (pos == data.size() - 1) {
                 return false;
             }
             pos++;

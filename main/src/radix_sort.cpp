@@ -11,7 +11,7 @@ void radix_sort(Tape &in, Tape &out, Tape &t1, Tape &t0, Tape &src) { // TODO: r
     } while (in.move_tape(Direction::RIGHT));
     src.reset();
     in.reset();
-    for (int i = 0; i < std::numeric_limits<uint32_t>::digits; ++i) {
+    for (int i = 0; i < std::numeric_limits<uint32_t>::digits; ++i) { // TODO not all, zeros
         std::uint32_t mask = static_cast<std::uint32_t>(1ULL << i);
         std::uint64_t size_0 = 0;
         std::uint64_t size_1 = 0;
