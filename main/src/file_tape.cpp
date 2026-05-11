@@ -28,7 +28,7 @@ static inline void read_config(std::ifstream &config, std::chrono::milliseconds 
         throw std::invalid_argument("Invalid configuration file format");
     }
     config >> tmp_value;
-    if (tmp_value > std::chrono::milliseconds::max().count()) {
+    if (tmp_value > static_cast<std::uint64_t>(std::chrono::milliseconds::max().count())) {
         throw std::invalid_argument("Read delay must be in appropriate borders");
     }
     *value = std::chrono::milliseconds(tmp_value);
@@ -122,3 +122,9 @@ void FileTape::reset() {
 std::uint64_t FileTape::get_length() const {
     return length;
 }
+
+bool FileTape::was_configured = false;
+std::chrono::milliseconds FileTape::read_delay;
+std::chrono::milliseconds FileTape::write_delay;
+std::chrono::milliseconds FileTape::move_delay;
+std::chrono::milliseconds FileTape::reset_delay;

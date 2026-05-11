@@ -4,6 +4,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+
 #include "file_tape.h"
 #include "merge_sort.h"
 #include "sort.h"
@@ -24,6 +25,6 @@ int main(int argc, const char** argv) { // TODO: check errors (std::bad_alloc to
         tmp_tapes.push_back(FileTape::create_tape_with_length("/tmp/tmp_tape_" + std::to_string(i), in.get_length()));
         tmp_tape_ptrs[i] = &tmp_tapes[i];
     }
-    sort(in, out, tmp_tape_ptrs);
-    return 0;
+    tape_sort(in, out, tmp_tape_ptrs);
+    return 0; // TODO: cmake
 }

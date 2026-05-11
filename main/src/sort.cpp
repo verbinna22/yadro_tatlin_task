@@ -4,7 +4,7 @@
 #include "radix_sort.h"
 #include "tape_copy.h"
 
-void sort(Tape &in, Tape &out, std::span<Tape *, TMP_TAPE_NUMBER> tmp_tapes) { // TODO: speed up
+void tape_sort(Tape &in, Tape &out, std::span<Tape *, TMP_TAPE_NUMBER> tmp_tapes) { // TODO: speed up
     std::uint64_t size = 0;
     int log_max_value = 0;
     tape_for_each(in, [&size, &log_max_value](auto number) {
