@@ -1,5 +1,6 @@
 #include "sort.h"
 #include <cstdint>
+#include <iostream>
 #include "merge_sort.h"
 #include "radix_sort.h"
 #include "tape_copy.h"

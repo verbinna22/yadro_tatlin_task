@@ -14,7 +14,7 @@ int main(int argc, const char** argv) { // TODO: check errors (std::bad_alloc to
         std::cerr << "Usage: " << argv[0] << " <input_file> <output_file> [config_file]" << std::endl;
         return 1;
     }
-    const char *config_path = (argc == 4) ? argv[3] : "../../config.txt";
+    const char *config_path = (argc == 4) ? argv[3] : "../config.txt";
     FileTape::configure_delays(config_path);
     FileTape in = FileTape::create_from_file(argv[1]);
     FileTape out = FileTape::create_tape_with_length(argv[2], in.get_length());

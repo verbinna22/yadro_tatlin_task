@@ -1,0 +1,4 @@
+read_delay: 1
+write_delay: 2
+move_delay: 4
+reset_delay: 6
