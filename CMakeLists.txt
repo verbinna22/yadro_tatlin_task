@@ -39,15 +39,6 @@ endif()
 include_directories(${PATH_INCLUDES})
 
 find_package(GTest REQUIRED)
-find_package(Crow REQUIRED)
-find_package(OpenSSL REQUIRED)
-find_package(ZLIB REQUIRED)
-find_package(Boost REQUIRED COMPONENTS math_c99)
-
-add_library(rust_lib STATIC IMPORTED)
-set_target_properties(rust_lib PROPERTIES
-    IMPORTED_LOCATION ${CMAKE_CURRENT_SOURCE_DIR}/main/lib/librust_lib.a
-)
 
 FILE (GLOB_RECURSE SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/main/src/*)
 list(REMOVE_ITEM SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/main/src/main.cpp)
