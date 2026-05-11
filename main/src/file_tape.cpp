@@ -26,8 +26,6 @@ static inline void read_config(std::ifstream &config, std::chrono::milliseconds 
     std::uint64_t tmp_value;
     config >> token;
     if (token != token_name) {
-        std::string err = token + std::string(token_name);
-        std::cout << err << std::endl;
         throw std::invalid_argument("Invalid configuration file format");
     }
     config >> tmp_value;
