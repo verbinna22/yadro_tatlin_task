@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.5)
-project(backend)
+project(tape_sort)
 
 add_compile_options(
    -Wall
@@ -82,9 +82,9 @@ if(CMAKE_BUILD_TYPE MATCHES "Debug")
   target_link_options(${PROJECT_NAME}_sans
     BEFORE PUBLIC -fsanitize=undefined PUBLIC -fsanitize=address -g3 -O0
   )
-  # add_custom_command(TARGET ${PROJECT_NAME}_sans
-  #   COMMAND  export ASAN_OPTIONS="suppressions=../asan_ignore.txt" && export UBSAN_OPTIONS="suppressions=../ubsan_ignore.txt" && ${CMAKE_BINARY_DIR}/${PROJECT_NAME}_sans
-  # )
+  add_custom_command(TARGET ${PROJECT_NAME}_sans
+    COMMAND  export ASAN_OPTIONS="suppressions=../asan_ignore.txt" && export UBSAN_OPTIONS="suppressions=../ubsan_ignore.txt" && ${CMAKE_BINARY_DIR}/${PROJECT_NAME}_sans
+  )
 endif()
 
 add_executable(${PROJECT_NAME}_test_gcov ${TEST_SOURCES} ${TEST_HEADERS} ${TEST_LIB_HEADERS})
