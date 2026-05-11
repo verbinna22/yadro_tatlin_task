@@ -10,8 +10,6 @@
 #include "direction.h"
 #include "file_tape.h"
 
-using namespace std::chrono_literals;
-
 const char *config_path = "/dev/shm/config.txt";
 const char *config_path_err = "/dev/shm/config_err1.txt";
 const char *in_path = "/dev/shm/in.txt";
@@ -70,8 +68,22 @@ TEST_F(FileTapeTest, test_new_file_error_without_config) {
     ASSERT_THROW(FileTape::create_tape_with_length(in_new_path, 10), std::runtime_error);
 }
 
+TEST_F(FileTapeTest, test_configure_delays_throws_exception_if_not_exists) {
+    ASSERT_THROW(FileTape::configure_delays("/dev/shm/unknown"), std::ios_base::failure);
+}
+
+TEST_F(FileTapeTest, test_create_from_file_throws_exception_if_not_exists) {
+    FileTape::configure_delays(config_path);
+    ASSERT_THROW(FileTape::create_from_file("/dev/shm/unknown"), std::ios_base::failure);
+}
+
+TEST_F(FileTapeTest, test_create_tape_with_length_throws_exception_if_not_exists) {
+    FileTape::configure_delays(config_path);
+    ASSERT_THROW(FileTape::create_tape_with_length("/unknown", 10), std::ios_base::failure);
+}
+
 TEST_F(FileTapeTest, test_read) {
-    FileTape::configure_delays(config_path); // TODO: bad file
+    FileTape::configure_delays(config_path);
     auto tape = FileTape::create_from_file(in_path);
     ASSERT_EQ(tape.get_length(), data.size());
     auto start = std::chrono::steady_clock::now();
