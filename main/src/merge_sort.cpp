@@ -18,7 +18,6 @@ void merge_sort(Tape &in, Tape &out, std::span<Tape *, TMP_TAPE_NUMBER> tmp_tape
             if (busy & saved) {
                 merge(*to_save, *tmp_tapes[static_cast<std::size_t>(i)], *to_copy, saved, saved);
                 std::swap(to_copy, to_save);
-                busy &= (~saved); // TODO: ++
             } else {
                 for (std::uint64_t j = 0; j < saved; ++j) {
                     number = to_save->read();
@@ -28,7 +27,7 @@ void merge_sort(Tape &in, Tape &out, std::span<Tape *, TMP_TAPE_NUMBER> tmp_tape
                 }
                 to_save->reset();
                 tmp_tapes[static_cast<std::size_t>(i)]->reset();
-                busy |= saved;
+                busy++;
                 break;
             }
         }
