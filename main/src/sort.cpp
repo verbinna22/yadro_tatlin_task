@@ -14,6 +14,7 @@ void tape_sort(Tape &in, Tape &out, std::span<Tape *, TMP_TAPE_NUMBER> tmp_tapes
             ++log_max_value;
         }
     });
+    in.reset(); // TODO
     if ((1ULL << log_max_value) < size) {
         radix_sort(in, out, *tmp_tapes[0], *tmp_tapes[1], *tmp_tapes[2]);
     } else {
