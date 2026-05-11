@@ -5,6 +5,6 @@
 
 constexpr int MAX_DIGITS = 32;
 
-void radix_sort(Tape &in, Tape &out, Tape &t1, Tape &t0, Tape &src);
+void radix_sort(Tape &in, Tape &out, Tape &t1, Tape &t0, Tape &src, int log_max_value);
 
 #endif // RADIX_SORT_H

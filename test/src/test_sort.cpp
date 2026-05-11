@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <limits>
 #include <random>
 #include <vector>
 
@@ -59,7 +60,7 @@ TEST_P(test_sort_is_correct, test_radix_sort_is_correct) {
     MockTape t1(t1_data);
     MockTape t0(t0_data);
     MockTape src(src_data);
-    radix_sort(in, out, t1, t0, src);
+    radix_sort(in, out, t1, t0, src, std::numeric_limits<uint32_t>::digits);
     ASSERT_EQ(out_data.size(), test_data.size());
     for (std::size_t i = 0; i < out_data.size(); ++i) {
         ASSERT_EQ(out_data[i], test_data[i]);
