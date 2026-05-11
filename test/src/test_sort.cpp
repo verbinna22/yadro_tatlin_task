@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "gtest/gtest.h"
+#include "merge_sort.h"
 #include "mock_tape.h"
 #include "radix_sort.h"
 
@@ -31,7 +32,8 @@ std::vector<std::vector<std::uint32_t>> manual_cases = {
     //std::make_tuple(std::vector<std::uint32_t>{ -1, 2, 3 }),
     {1,2,3,4,5},
     {5,4,3,2,1},
-    {150,220,0,56,78,22,11,53,87,91}
+    {150,220,0,56,78,22,11,53,87,91},
+    {0, 0, 0, 0, 0, 0},
 };
 
 auto random_cases = [] {
@@ -56,6 +58,28 @@ TEST_P(test_sort_is_correct, test_radix_sort_is_correct) {
     MockTape t0(t0_data);
     MockTape src(src_data);
     radix_sort(in, out, t1, t0, src);
+    ASSERT_EQ(out_data.size(), test_data.size());
+    for (std::size_t i = 0; i < out_data.size(); ++i) {
+        ASSERT_EQ(out_data[i], test_data[i]);
+    }
+}
+
+TEST_P(test_sort_is_correct, test_merge_sort_is_correct) {
+    auto data = GetParam();
+    auto test_data = data;
+    std::vector<std::uint32_t> out_data(data.size());
+    std::vector<std::vector<std::uint32_t>> tmp_data(TMP_TAPE_NUMBER, std::vector<std::uint32_t>(data.size()));
+    std::sort(test_data.begin(), test_data.end());
+    MockTape in(data);
+    MockTape out(out_data);
+    std::vector<MockTape> tapes;
+    tapes.reserve(TMP_TAPE_NUMBER);
+    std::array<Tape *, TMP_TAPE_NUMBER> tape_ptrs;
+    for (std::uint64_t i = 0; i < TMP_TAPE_NUMBER; ++i) {
+        tapes.push_back(MockTape(tmp_data[i]));
+        tape_ptrs[i] = &tapes.back();
+    }
+    merge_sort(in, out, tape_ptrs);
     ASSERT_EQ(out_data.size(), test_data.size());
     for (std::size_t i = 0; i < out_data.size(); ++i) {
         ASSERT_EQ(out_data[i], test_data[i]);

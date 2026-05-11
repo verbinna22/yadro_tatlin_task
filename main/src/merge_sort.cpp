@@ -18,6 +18,7 @@ void merge_sort(Tape &in, Tape &out, std::span<Tape *, TMP_TAPE_NUMBER> tmp_tape
             if (busy & saved) {
                 merge(*to_save, *tmp_tapes[static_cast<std::size_t>(i)], *to_copy, saved, saved);
                 std::swap(to_copy, to_save);
+                busy &= (~saved); // TODO: ++
             } else {
                 for (std::uint64_t j = 0; j < saved; ++j) {
                     number = to_save->read();
@@ -57,7 +58,7 @@ void merge_sort(Tape &in, Tape &out, std::span<Tape *, TMP_TAPE_NUMBER> tmp_tape
     for (std::uint64_t j = 0; j < written_to_save; ++j) {
         std::uint32_t number = to_save->read();
         out.write(number);
-        to_save->move_tape(Direction::LEFT);
+        to_save->move_tape(Direction::RIGHT);
         out.move_tape(Direction::RIGHT);
     }
 }
@@ -69,11 +70,13 @@ static void merge(Tape &in1, Tape &in2, Tape &out, std::uint64_t size1, std::uin
         if (num1 <= num2) {
             out.write(num1);
             in1.move_tape(Direction::RIGHT);
+            out.move_tape(Direction::RIGHT);
             num1 = in1.read();
             --size1;
         } else {
             out.write(num2);
             in2.move_tape(Direction::RIGHT);
+            out.move_tape(Direction::RIGHT);
             num2 = in2.read();
             --size2;
         }
@@ -81,12 +84,14 @@ static void merge(Tape &in1, Tape &in2, Tape &out, std::uint64_t size1, std::uin
     while (size1) {
         out.write(num1);
         in1.move_tape(Direction::RIGHT);
+        out.move_tape(Direction::RIGHT);
         num1 = in1.read();
         --size1;
     }
     while (size2) {
         out.write(num2);
         in2.move_tape(Direction::RIGHT);
+        out.move_tape(Direction::RIGHT);
         num2 = in2.read();
         --size2;
     }
