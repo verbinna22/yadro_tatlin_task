@@ -1,20 +1,22 @@
 #include "radix_sort.h"
-#include <cstdint>
-#include <limits>
-#include "direction.h"
 
-void radix_sort(Tape &in, Tape &out, Tape &t1, Tape &t0, Tape &src, int log_max_value) { // TODO: refactor
-    do {
-        std::uint32_t num = in.read();
+#include <cstdint>
+
+#include "direction.h"
+#include "tape_copy.h"
+
+static void copy_tape_n(Tape &src, Tape &t, std::uint64_t size);
+
+void radix_sort(Tape &in, Tape &out, Tape &t1, Tape &t0, Tape &src, int log_max_value) {
+    tape_for_each(in, [&src](auto num) {
         src.write(num);
         src.move_tape(Direction::RIGHT);
-    } while (in.move_tape(Direction::RIGHT));
+    });
     for (int i = 0; i < log_max_value; ++i) {
         std::uint32_t mask = static_cast<std::uint32_t>(1ULL << i);
         std::uint64_t size_0 = 0;
         std::uint64_t size_1 = 0;
-        do {
-            std::uint32_t num = src.read();
+        tape_for_each(src, [&mask, &t1, &size_1, &t0, &size_0](auto num) {
             Tape *dst;
             if (num & mask) {
                 dst = &t1;
@@ -30,22 +32,20 @@ void radix_sort(Tape &in, Tape &out, Tape &t1, Tape &t0, Tape &src, int log_max_
                 size_0++;
             }
             dst->write(num);
-        } while (src.move_tape(Direction::LEFT));
-        for (std::uint64_t j = 0; j < size_0; ++j) {
-            src.write(t0.read());
-            src.move_tape(Direction::RIGHT);
-            t0.move_tape(Direction::LEFT);
-        }
-        for (std::uint64_t j = 0; j < size_1; ++j) {
-            src.write(t1.read());
-            src.move_tape(Direction::RIGHT);
-            t1.move_tape(Direction::LEFT);
-        }
+        }, Direction::LEFT);
+        copy_tape_n(src, t0, size_0);
+        copy_tape_n(src, t1, size_1);
     }
     src.reset();
-    do {
-        std::uint32_t num = src.read();
+    tape_for_each(src, [&out](auto num){
         out.write(num);
         out.move_tape(Direction::RIGHT);
-    } while (src.move_tape(Direction::RIGHT));
+    });
+}
+
+static void copy_tape_n(Tape &src, Tape &t, std::uint64_t size) {
+    tape_for_each_n(t, [&src](auto num) {
+            src.write(num);
+            src.move_tape(Direction::RIGHT);
+        }, size, Direction::LEFT);
 }
