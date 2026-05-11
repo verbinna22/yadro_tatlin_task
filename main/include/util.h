@@ -29,6 +29,14 @@ void copy_tape_n(Tape &dst, Tape &src, auto size) {
         }, size, src_dir);
 }
 
+template<class F, Direction dst_dir = Direction::RIGHT>
+void tape_transform(Tape &src, Tape &dst, F f) {
+    tape_for_each(src, [&f, &dst](auto num){
+        dst.write(f(num));
+        dst.move_tape(dst_dir);
+    });
+}
+
 constexpr std::uint32_t swap_endian(std::uint32_t value) {
     if constexpr (std::endian::native == std::endian::big) {
         return value;

@@ -6,9 +6,8 @@
 #include "util.h"
 
 void radix_sort(Tape &in, Tape &out, Tape &t1, Tape &t0, Tape &src, int log_max_value, std::int32_t min_value) {
-    tape_for_each(in, [&src, &min_value](auto num) { // TODO
-        src.write(static_cast<int32_t>(static_cast<uint32_t>(num) - static_cast<uint32_t>(min_value)));
-        src.move_tape(Direction::RIGHT);
+    tape_transform(in, src, [&min_value](auto num) {
+        return static_cast<int32_t>(static_cast<uint32_t>(num) - static_cast<uint32_t>(min_value));
     });
     for (int i = 0; i < log_max_value; ++i) {
         std::uint32_t mask = static_cast<std::uint32_t>(1ULL << i);
@@ -35,8 +34,7 @@ void radix_sort(Tape &in, Tape &out, Tape &t1, Tape &t0, Tape &src, int log_max_
         copy_tape_n<Direction::RIGHT, Direction::LEFT>(src, t1, size_1);
     }
     src.reset();
-    tape_for_each(src, [&out, &min_value](auto num){
-        out.write(static_cast<int32_t>(static_cast<uint32_t>(num) + static_cast<uint32_t>(min_value)));
-        out.move_tape(Direction::RIGHT);
+    tape_transform(src, out, [&min_value](auto num) {
+        return static_cast<int32_t>(static_cast<uint32_t>(num) + static_cast<uint32_t>(min_value));
     });
 }

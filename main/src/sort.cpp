@@ -7,12 +7,11 @@
 #include "radix_sort.h"
 #include "util.h"
 
-void tape_sort(Tape &in, Tape &out, std::span<Tape *, TMP_TAPE_NUMBER> tmp_tapes) { // TODO: speed up
+void tape_sort(Tape &in, Tape &out, std::span<Tape *, TMP_TAPE_NUMBER> tmp_tapes) {
     std::uint64_t size = 0;
     int log_max_value = 0;
     std::int64_t max_value = std::numeric_limits<std::int64_t>::min();
     std::int64_t min_value = std::numeric_limits<std::int64_t>::max();
-    // TODO: min value
     tape_for_each(in, [&size, &log_max_value, &max_value, &min_value](auto number) {
         ++size;
         max_value = std::max(max_value, static_cast<std::int64_t>(number));
