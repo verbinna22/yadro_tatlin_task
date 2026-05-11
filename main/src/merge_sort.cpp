@@ -5,10 +5,10 @@
 
 static void merge(Tape &in1, Tape &in2, Tape &out, std::uint64_t size1, std::uint64_t size2);
 
-void merge_sort(Tape &in, Tape &out, std::span<Tape, TMP_TAPE_NUMBER> tmp_tapes) {
+void merge_sort(Tape &in, Tape &out, std::span<Tape *, TMP_TAPE_NUMBER> tmp_tapes) {
     std::uint64_t busy = 0;
-    Tape *to_copy = &tmp_tapes[TMP_TAPE_NUMBER - 1];
-    Tape *to_save = &tmp_tapes[TMP_TAPE_NUMBER - 2];
+    Tape *to_copy = tmp_tapes[TMP_TAPE_NUMBER - 1];
+    Tape *to_save = tmp_tapes[TMP_TAPE_NUMBER - 2];
     do {
         std::uint32_t number = in.read();
         to_save->write(number);
@@ -16,17 +16,17 @@ void merge_sort(Tape &in, Tape &out, std::span<Tape, TMP_TAPE_NUMBER> tmp_tapes)
         for (int i = 0; i < static_cast<int>(std::numeric_limits<uint64_t>::digits); ++i) {
             std::uint64_t saved = (1ULL << i);
             if (busy & saved) {
-                merge(*to_save, tmp_tapes[static_cast<std::size_t>(i)], *to_copy, saved, saved);
+                merge(*to_save, *tmp_tapes[static_cast<std::size_t>(i)], *to_copy, saved, saved);
                 std::swap(to_copy, to_save);
             } else {
                 for (std::uint64_t j = 0; j < saved; ++j) {
                     number = to_save->read();
-                    tmp_tapes[static_cast<std::size_t>(i)].write(number);
+                    tmp_tapes[static_cast<std::size_t>(i)]->write(number);
                     to_save->move_tape(Direction::RIGHT);
-                    tmp_tapes[static_cast<std::size_t>(i)].move_tape(Direction::RIGHT);
+                    tmp_tapes[static_cast<std::size_t>(i)]->move_tape(Direction::RIGHT);
                 }
                 to_save->reset();
-                tmp_tapes[static_cast<std::size_t>(i)].reset();
+                tmp_tapes[static_cast<std::size_t>(i)]->reset();
                 busy |= saved;
                 break;
             }
@@ -38,18 +38,18 @@ void merge_sort(Tape &in, Tape &out, std::span<Tape, TMP_TAPE_NUMBER> tmp_tapes)
         std::uint32_t number;
         if (busy & saved) {
             if (written_to_save) {
-                merge(*to_save, tmp_tapes[static_cast<std::size_t>(i)], *to_copy, written_to_save, saved);
+                merge(*to_save, *tmp_tapes[static_cast<std::size_t>(i)], *to_copy, written_to_save, saved);
                 std::swap(to_copy, to_save);
                 written_to_save += saved;
             } else {
                 for (std::uint64_t j = 0; j < saved; ++j) {
-                    number = tmp_tapes[static_cast<std::size_t>(i)].read();
+                    number = tmp_tapes[static_cast<std::size_t>(i)]->read();
                     to_save->write(number);
                     to_save->move_tape(Direction::RIGHT);
-                    tmp_tapes[static_cast<std::size_t>(i)].move_tape(Direction::RIGHT);
+                    tmp_tapes[static_cast<std::size_t>(i)]->move_tape(Direction::RIGHT);
                 }
                 to_save->reset();
-                tmp_tapes[static_cast<std::size_t>(i)].reset();
+                tmp_tapes[static_cast<std::size_t>(i)]->reset();
                 written_to_save = saved;
             }
         }

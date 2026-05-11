@@ -34,7 +34,7 @@ static inline void read_config(std::ifstream &config, std::chrono::milliseconds 
     *value = std::chrono::milliseconds(tmp_value);
 }
 
-FileTape FileTape::create_tmp_tape(const std::string &file_path, std::uint64_t length) {
+FileTape FileTape::create_tape_with_length(const std::string &file_path, std::uint64_t length) {
     if (!was_configured) {
         throw std::runtime_error("FileTape is not configured");
     }
@@ -117,4 +117,8 @@ void FileTape::reset() {
     file.seekp(0);
     pos = 0;
     std::this_thread::sleep_for(reset_delay);
+}
+
+std::uint64_t FileTape::get_length() const {
+    return length;
 }
