@@ -5,7 +5,7 @@
 #include "direction.h"
 #include "tape_copy.h"
 
-static void copy_tape_n(Tape &src, Tape &t, std::uint64_t size);
+// static void copy_tape_n(Tape &src, Tape &t, std::uint64_t size);
 
 void radix_sort(Tape &in, Tape &out, Tape &t1, Tape &t0, Tape &src, int log_max_value) {
     tape_for_each(in, [&src](auto num) {
@@ -33,19 +33,12 @@ void radix_sort(Tape &in, Tape &out, Tape &t1, Tape &t0, Tape &src, int log_max_
             }
             dst->write(num);
         }, Direction::LEFT);
-        copy_tape_n(src, t0, size_0);
-        copy_tape_n(src, t1, size_1);
+        copy_tape_n<Direction::RIGHT, Direction::LEFT>(src, t0, size_0);
+        copy_tape_n<Direction::RIGHT, Direction::LEFT>(src, t1, size_1);
     }
     src.reset();
     tape_for_each(src, [&out](auto num){
         out.write(num);
         out.move_tape(Direction::RIGHT);
     });
-}
-
-static void copy_tape_n(Tape &src, Tape &t, std::uint64_t size) {
-    tape_for_each_n(t, [&src](auto num) {
-            src.write(num);
-            src.move_tape(Direction::RIGHT);
-        }, size, Direction::LEFT);
 }

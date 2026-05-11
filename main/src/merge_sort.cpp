@@ -18,10 +18,7 @@ void merge_sort(Tape &in, Tape &out, std::span<Tape *, TMP_TAPE_NUMBER> tmp_tape
                 merge(*to_save, *tmp_tapes[static_cast<std::size_t>(i)], *to_copy, saved, saved);
                 std::swap(to_copy, to_save);
             } else {
-                tape_for_each_n(*to_save, [&tmp_tapes, &i](auto num){
-                    tmp_tapes[static_cast<std::size_t>(i)]->write(num);
-                    tmp_tapes[static_cast<std::size_t>(i)]->move_tape(Direction::RIGHT);
-                }, saved);
+                copy_tape_n(*tmp_tapes[static_cast<std::size_t>(i)], *to_save, saved);
                 to_save->reset();
                 tmp_tapes[static_cast<std::size_t>(i)]->reset();
                 busy++;
@@ -38,20 +35,14 @@ void merge_sort(Tape &in, Tape &out, std::span<Tape *, TMP_TAPE_NUMBER> tmp_tape
                 std::swap(to_copy, to_save);
                 written_to_save += saved;
             } else {
-                tape_for_each_n(*tmp_tapes[static_cast<std::size_t>(i)], [&to_save](auto number){
-                    to_save->write(number);
-                    to_save->move_tape(Direction::RIGHT);
-                }, saved);
+                copy_tape_n(*to_save, *tmp_tapes[static_cast<std::size_t>(i)], saved);
                 to_save->reset();
                 tmp_tapes[static_cast<std::size_t>(i)]->reset();
                 written_to_save = saved;
             }
         }
     }
-    tape_for_each_n(*to_save, [&out](std::uint32_t number){
-        out.write(number);
-        out.move_tape(Direction::RIGHT);
-    }, written_to_save);
+    copy_tape_n(out, *to_save, written_to_save);
 }
 
 static void merge(Tape &in1, Tape &in2, Tape &out, std::uint64_t size1, std::uint64_t size2) {
