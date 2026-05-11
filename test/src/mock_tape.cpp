@@ -1,15 +1,15 @@
 #include "mock_tape.h"
 
-MockTape::MockTape(std::vector<std::uint32_t> &data)
+MockTape::MockTape(std::vector<std::int32_t> &data)
     : data(data),
       pos(0)
 {}
 
-std::uint32_t MockTape::read() {
+std::int32_t MockTape::read() {
     return data[pos];
 }
 
-void MockTape::write(std::uint32_t value) {
+void MockTape::write(std::int32_t value) {
     data[pos] = value;
 }
 

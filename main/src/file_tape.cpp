@@ -68,20 +68,20 @@ FileTape FileTape::create_from_file(const std::string &file_path) {
     return result;
 }
 
-std::uint32_t FileTape::read() {
+std::int32_t FileTape::read() {
     auto original_pos = file.tellg();
     std::array<unsigned char, sizeof(std::uint32_t)> buf;
     file.read(reinterpret_cast<char*>(buf.data()), buf.size());
     file.seekg(original_pos);
     file.seekp(file.tellg());
     std::this_thread::sleep_for(read_delay);
-    return (static_cast<std::uint32_t>(buf[0]) << 24) |
-           (static_cast<std::uint32_t>(buf[1]) << 16) |
-           (static_cast<std::uint32_t>(buf[2]) <<  8) |
-           (static_cast<std::uint32_t>(buf[3]));
+    return (static_cast<std::int32_t>(buf[0]) << 24) |
+           (static_cast<std::int32_t>(buf[1]) << 16) |
+           (static_cast<std::int32_t>(buf[2]) <<  8) |
+           (static_cast<std::int32_t>(buf[3]));
 }
 
-void FileTape::write(std::uint32_t value) {
+void FileTape::write(std::int32_t value) {
     const unsigned char bytes[sizeof(std::uint32_t)] = {
         static_cast<unsigned char>((value >> 24) & 0xFF),
         static_cast<unsigned char>((value >> 16) & 0xFF),

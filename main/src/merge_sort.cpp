@@ -10,7 +10,7 @@ void merge_sort(Tape &in, Tape &out, std::span<Tape *, TMP_TAPE_NUMBER> tmp_tape
     std::uint64_t busy = 0;
     Tape *to_copy = tmp_tapes[TMP_TAPE_NUMBER - 1];
     Tape *to_save = tmp_tapes[TMP_TAPE_NUMBER - 2];
-    tape_for_each(in, [&to_save, &busy, &to_copy, &tmp_tapes](std::uint32_t number){
+    tape_for_each(in, [&to_save, &busy, &to_copy, &tmp_tapes](std::int32_t number){
         to_save->write(number);
         for (int i = 0; i < static_cast<int>(std::numeric_limits<uint64_t>::digits); ++i) {
             std::uint64_t saved = (1ULL << i);
@@ -46,8 +46,8 @@ void merge_sort(Tape &in, Tape &out, std::span<Tape *, TMP_TAPE_NUMBER> tmp_tape
 }
 
 static void merge(Tape &in1, Tape &in2, Tape &out, std::uint64_t size1, std::uint64_t size2) {
-    std::uint32_t num1 = in1.read();
-    std::uint32_t num2 = in2.read();
+    std::int32_t num1 = in1.read();
+    std::int32_t num2 = in2.read();
     while (size1 && size2) {
         if (num1 <= num2) {
             out.write(num1);

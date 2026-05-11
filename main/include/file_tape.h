@@ -19,8 +19,8 @@ public:
     static FileTape create_tape_with_length(const std::string &file_path, std::uint64_t length);
     static FileTape create_from_file(const std::string &file_path);
 
-    std::uint32_t read() override;
-    void write(std::uint32_t value) override;
+    std::int32_t read() override;
+    void write(std::int32_t value) override;
     bool move_tape(Direction dir) override;
     void reset() override;
 
