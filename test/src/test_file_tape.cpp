@@ -9,26 +9,12 @@
 
 #include "direction.h"
 #include "file_tape.h"
+#include "util.h"
 
 const char *config_path = "/dev/shm/config.txt";
 const char *config_path_err = "/dev/shm/config_err1.txt";
 const char *in_path = "/dev/shm/in.txt";
 const char *in_new_path = "/dev/shm/in_new.txt";
-
-constexpr std::uint32_t swap_endian(std::uint32_t value) { // TODO: utils
-    if constexpr (std::endian::native == std::endian::big) {
-        return value;
-    } else {
-        return ((value & 0x000000FF) << 24) |
-               ((value & 0x0000FF00) << 8)  |
-               ((value & 0x00FF0000) >> 8)  |
-               ((value & 0xFF000000) >> 24);
-    }
-}
-
-constexpr std::uint32_t operator"" _big(unsigned long long val) {
-    return swap_endian(static_cast<std::uint32_t>(val));
-}
 
 class FileTapeTest : public ::testing::Test {
 public:

@@ -2,7 +2,8 @@
 #include <cstdint>
 #include <limits>
 #include "direction.h"
-#include "tape_copy.h"
+
+#include "util.h"
 
 static void merge(Tape &in1, Tape &in2, Tape &out, std::uint64_t size1, std::uint64_t size2);
 
