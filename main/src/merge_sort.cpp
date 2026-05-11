@@ -12,7 +12,6 @@ void merge_sort(Tape &in, Tape &out, std::span<Tape *, TMP_TAPE_NUMBER> tmp_tape
     do {
         std::uint32_t number = in.read();
         to_save->write(number);
-        to_save->reset();
         for (int i = 0; i < static_cast<int>(std::numeric_limits<uint64_t>::digits); ++i) {
             std::uint64_t saved = (1ULL << i);
             if (busy & saved) {

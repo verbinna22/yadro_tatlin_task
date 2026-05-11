@@ -13,14 +13,14 @@
 #include "sort.h"
 
 class test_sort_is_correct : public ::testing::TestWithParam<std::vector<std::uint32_t>> {
-}; // TODO: check move count
+};
 
-std::vector<std::uint32_t> random_int_vector() {
+std::vector<std::uint32_t> random_int_vector(std::size_t size = 0) {
     static std::mt19937 rng(2025);
-    std::uniform_int_distribution<int32_t> val_dist(-10000, 10000);
-    std::uniform_int_distribution<size_t> size_dist(1, 100);
+    std::uniform_int_distribution<std::int32_t> val_dist(-10000, 10000);
+    std::uniform_int_distribution<std::size_t> size_dist(1, 100);
 
-    size_t sz = size_dist(rng);
+    std::size_t sz = (size == 0) ? size_dist(rng) : size;
     std::vector<std::uint32_t> v(sz);
     for (auto& x : v) {
         x = val_dist(rng);
